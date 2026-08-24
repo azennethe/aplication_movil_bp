@@ -7,11 +7,10 @@ import '../models/service_ticket.dart';
 import '../models/ticket_message.dart';
 import '../utils/ui_helpers.dart';
 import 'auth_identity_service.dart';
+import 'ticket_attachment_reference.dart';
 
 class TicketService {
   static final _db = Supabase.instance.client;
-  static const _attachmentBucket = 'ticket-attachments';
-  static const _storageReferencePrefix = 'storage://';
   static const _maxVideoBytes = 40 * 1024 * 1024;
   static const _allowedVideoExtensions = {'mp4', 'mov', 'm4v', 'webm'};
   static const _uuid = Uuid();
@@ -97,7 +96,9 @@ class TicketService {
     }
     await _ensureTicketBelongsToCurrentClient(ticketId);
 
-    final normalizedAttachment = _normalizeAttachmentReference(attachmentUrl);
+    final normalizedAttachment = normalizeTicketAttachmentReference(
+      attachmentUrl,
+    );
     if (attachmentUrl != null && normalizedAttachment == null) {
       throw Exception('URL de adjunto no permitida.');
     }
@@ -171,95 +172,32 @@ class TicketService {
     final path = '$ticketId/${_uuid.v4()}.$extension';
 
     await _db.storage
-        .from(_attachmentBucket)
+        .from(ticketAttachmentBucket)
         .uploadBinary(
           path,
           bytes,
           fileOptions: FileOptions(contentType: contentType, upsert: false),
         );
 
-    return '$_storageReferencePrefix$_attachmentBucket/$path';
+    return path;
   }
 
   static Future<String?> resolveAttachmentUrl(String? reference) async {
     if (reference == null || reference.trim().isEmpty) return null;
     final value = reference.trim();
-    final storageReference = _parseStorageReference(value);
-    if (storageReference == null) {
-      return UiHelpers.sanitizeTrustedRemoteUrl(value);
-    }
+    final storageReference = parseTicketAttachmentReference(value);
+    if (storageReference == null) return null;
 
     try {
       return await _db.storage
           .from(storageReference.bucket)
-          .createSignedUrl(storageReference.path, 60 * 60);
+          .createSignedUrl(
+            storageReference.path,
+            ticketAttachmentSignedUrlTtlSeconds,
+          );
     } catch (_) {
-      return UiHelpers.sanitizeTrustedRemoteUrl(value);
-    }
-  }
-
-  static String? _normalizeAttachmentReference(String? reference) {
-    if (reference == null) return null;
-    final value = reference.trim();
-    if (value.isEmpty) return null;
-
-    if (_parseStorageReference(value) != null) return value;
-    return null;
-  }
-
-  static _StorageAttachment? _parseStorageReference(String reference) {
-    final uri = Uri.tryParse(reference);
-    if (uri == null) return null;
-    final normalizedReference = reference
-        .replaceAll('\\', '/')
-        .replaceFirst(RegExp(r'^/+'), '');
-
-    if (!uri.hasScheme && normalizedReference.isNotEmpty) {
-      final path = normalizedReference.startsWith('$_attachmentBucket/')
-          ? normalizedReference.substring(_attachmentBucket.length + 1)
-          : normalizedReference;
-      if (_isSafeStoragePath(path)) {
-        return _StorageAttachment(bucket: _attachmentBucket, path: path);
-      }
-    }
-
-    if (uri.scheme == 'storage' && uri.host == _attachmentBucket) {
-      final path = uri.path.replaceFirst(RegExp(r'^/+'), '');
-      if (_isSafeStoragePath(path)) {
-        return _StorageAttachment(bucket: uri.host, path: path);
-      }
       return null;
     }
-
-    // Compatibilidad con referencias antiguas de Supabase: se extrae la ruta,
-    // pero nunca se reutiliza la URL pública o firmada recibida.
-    if (uri.scheme == 'https') {
-      final segments = uri.pathSegments;
-      final objectIndex = segments.indexOf('object');
-      if (objectIndex >= 0 && objectIndex + 3 < segments.length) {
-        final accessType = segments[objectIndex + 1];
-        final bucket = segments[objectIndex + 2];
-        if ({'public', 'sign', 'authenticated'}.contains(accessType) &&
-            bucket == _attachmentBucket) {
-          final path = segments.sublist(objectIndex + 3).join('/');
-          if (_isSafeStoragePath(path)) {
-            return _StorageAttachment(bucket: bucket, path: path);
-          }
-        }
-      }
-    }
-
-    return null;
-  }
-
-  static bool _isSafeStoragePath(String path) {
-    if (path.isEmpty || path.contains('..') || path.startsWith('/')) {
-      return false;
-    }
-    final segments = path.split('/');
-    return segments.length >= 2 &&
-        segments.length <= 8 &&
-        segments.every((segment) => segment.trim().isNotEmpty);
   }
 
   static void _validateVideoUpload(Uint8List bytes, String fileName) {
@@ -365,9 +303,7 @@ class TicketService {
 
     if (res.isEmpty) return null;
 
-    final quotes = res
-        .map((m) => ServiceQuote.fromJson(m))
-        .toList();
+    final quotes = res.map((m) => ServiceQuote.fromJson(m)).toList();
 
     if (quotes.isEmpty) return null;
 
@@ -388,10 +324,7 @@ class TicketService {
     }
     await _db.rpc(
       'respond_to_quote',
-      params: {
-        'p_quote_id': quoteId,
-        'p_accept': true,
-      },
+      params: {'p_quote_id': quoteId, 'p_accept': true},
     );
   }
 
@@ -403,10 +336,7 @@ class TicketService {
     }
     await _db.rpc(
       'respond_to_quote',
-      params: {
-        'p_quote_id': quoteId,
-        'p_accept': false,
-      },
+      params: {'p_quote_id': quoteId, 'p_accept': false},
     );
   }
 
@@ -465,11 +395,4 @@ class TicketService {
       return null;
     }
   }
-}
-
-class _StorageAttachment {
-  final String bucket;
-  final String path;
-
-  const _StorageAttachment({required this.bucket, required this.path});
 }

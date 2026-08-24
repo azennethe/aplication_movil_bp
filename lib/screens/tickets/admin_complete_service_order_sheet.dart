@@ -23,18 +23,25 @@ class AdminCompleteServiceOrderSheet extends StatefulWidget {
   });
 
   @override
-  State<AdminCompleteServiceOrderSheet> createState() => _AdminCompleteServiceOrderSheetState();
+  State<AdminCompleteServiceOrderSheet> createState() =>
+      _AdminCompleteServiceOrderSheetState();
 }
 
-class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrderSheet> {
+class _AdminCompleteServiceOrderSheetState
+    extends State<AdminCompleteServiceOrderSheet> {
   final TextEditingController _diagnosisController = TextEditingController();
   final TextEditingController _solutionController = TextEditingController();
-  final TextEditingController _recommendationsController = TextEditingController();
+  final TextEditingController _recommendationsController =
+      TextEditingController();
 
   // Para captura de refacción rápida
-  final TextEditingController _partProductIdController = TextEditingController();
-  final TextEditingController _partWarehouseIdController = TextEditingController();
-  final TextEditingController _partQtyController = TextEditingController(text: '1');
+  final TextEditingController _partProductIdController =
+      TextEditingController();
+  final TextEditingController _partWarehouseIdController =
+      TextEditingController();
+  final TextEditingController _partQtyController = TextEditingController(
+    text: '1',
+  );
 
   ServiceCompletion? _serviceOrder;
   bool _isLoading = false;
@@ -109,11 +116,17 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
       await service.startServiceOrder(ticketId: widget.ticketId);
       if (!mounted) return;
 
-      UiHelpers.showFloatingSuccessToast(context, 'Servicio iniciado exitosamente.');
+      UiHelpers.showFloatingSuccessToast(
+        context,
+        'Servicio iniciado exitosamente.',
+      );
       await _loadDetails();
     } catch (e) {
       if (!mounted) return;
-      UiHelpers.showErrorToast(context, e.toString().replaceAll('Exception: ', ''));
+      UiHelpers.showErrorToast(
+        context,
+        e.toString().replaceAll('Exception: ', ''),
+      );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -121,7 +134,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
 
   Future<void> _registerPart() async {
     if (_serviceOrder == null) {
-      UiHelpers.showErrorToast(context, 'Debes iniciar el servicio antes de registrar partes.');
+      UiHelpers.showErrorToast(
+        context,
+        'Debes iniciar el servicio antes de registrar partes.',
+      );
       return;
     }
 
@@ -130,7 +146,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
     final qty = double.tryParse(_partQtyController.text.trim()) ?? 0.0;
 
     if (pId.isEmpty || wId.isEmpty || qty <= 0) {
-      UiHelpers.showErrorToast(context, 'Ingresa ID de producto, almacén y cantidad > 0.');
+      UiHelpers.showErrorToast(
+        context,
+        'Ingresa ID de producto, almacén y cantidad > 0.',
+      );
       return;
     }
 
@@ -147,11 +166,17 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
       if (!mounted) return;
       _partProductIdController.clear();
       _partQtyController.text = '1';
-      UiHelpers.showFloatingSuccessToast(context, 'Refacción registrada en inventario.');
+      UiHelpers.showFloatingSuccessToast(
+        context,
+        'Refacción registrada en inventario.',
+      );
       await _loadDetails();
     } catch (e) {
       if (!mounted) return;
-      UiHelpers.showErrorToast(context, e.toString().replaceAll('Exception: ', ''));
+      UiHelpers.showErrorToast(
+        context,
+        e.toString().replaceAll('Exception: ', ''),
+      );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -161,7 +186,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
     if (_isSubmitting) return;
 
     if (_serviceOrder == null) {
-      UiHelpers.showErrorToast(context, 'La orden de servicio no ha sido iniciada.');
+      UiHelpers.showErrorToast(
+        context,
+        'La orden de servicio no ha sido iniciada.',
+      );
       return;
     }
 
@@ -171,7 +199,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
         solution: _solutionController.text,
       );
     } catch (e) {
-      UiHelpers.showErrorToast(context, e.toString().replaceAll('ArgumentError: ', ''));
+      UiHelpers.showErrorToast(
+        context,
+        e.toString().replaceAll('ArgumentError: ', ''),
+      );
       return;
     }
 
@@ -186,11 +217,17 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
       );
 
       if (!mounted) return;
-      UiHelpers.showFloatingSuccessToast(context, 'Orden de servicio completada exitosamente.');
+      UiHelpers.showFloatingSuccessToast(
+        context,
+        'Orden de servicio completada exitosamente.',
+      );
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
-      UiHelpers.showErrorToast(context, e.toString().replaceAll('Exception: ', ''));
+      UiHelpers.showErrorToast(
+        context,
+        e.toString().replaceAll('Exception: ', ''),
+      );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -205,11 +242,17 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
       await service.closeServiceTicket(ticketId: widget.ticketId);
 
       if (!mounted) return;
-      UiHelpers.showFloatingSuccessToast(context, 'Ticket cerrado definitivamente.');
+      UiHelpers.showFloatingSuccessToast(
+        context,
+        'Ticket cerrado definitivamente.',
+      );
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
-      UiHelpers.showErrorToast(context, e.toString().replaceAll('Exception: ', ''));
+      UiHelpers.showErrorToast(
+        context,
+        e.toString().replaceAll('Exception: ', ''),
+      );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -229,7 +272,12 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
         right: 16,
       ),
       child: _isLoading
-          ? const Center(child: Padding(padding: EdgeInsets.all(32), child: CircularProgressIndicator()))
+          ? const Center(
+              child: Padding(
+                padding: EdgeInsets.all(32),
+                child: CircularProgressIndicator(),
+              ),
+            )
           : SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,7 +298,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                   // Encabezado
                   Row(
                     children: [
-                      const Icon(Icons.engineering_outlined, color: Color(0xFF0D9488)),
+                      const Icon(
+                        Icons.engineering_outlined,
+                        color: Color(0xFF0A5E9B),
+                      ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -284,18 +335,28 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                       children: [
                         Text(
                           'Ticket: ${widget.ticketNumber} · Estado: ${widget.currentTicketStatus.toUpperCase()}',
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                          ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Cliente: ${widget.clientName}',
-                          style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569)),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: Color(0xFF475569),
+                          ),
                         ),
-                        if (widget.equipmentSummary != null && widget.equipmentSummary!.isNotEmpty) ...[
+                        if (widget.equipmentSummary != null &&
+                            widget.equipmentSummary!.isNotEmpty) ...[
                           const SizedBox(height: 2),
                           Text(
                             'Equipo: ${widget.equipmentSummary}',
-                            style: const TextStyle(fontSize: 12.5, color: Color(0xFF475569)),
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              color: Color(0xFF475569),
+                            ),
                           ),
                         ],
                       ],
@@ -303,7 +364,8 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                   ),
                   const SizedBox(height: 16),
 
-                  if (_serviceOrder == null && widget.currentTicketStatus != 'in_progress') ...[
+                  if (_serviceOrder == null &&
+                      widget.currentTicketStatus != 'in_progress') ...[
                     // Botón para Iniciar Servicio
                     Center(
                       child: Padding(
@@ -313,10 +375,15 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                           icon: const Icon(Icons.play_arrow),
                           label: const Text('Iniciar Ejecución Técnica'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0D9488),
+                            backgroundColor: const Color(0xFF0A5E9B),
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 14,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                       ),
@@ -329,7 +396,8 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                       maxLines: 2,
                       decoration: const InputDecoration(
                         labelText: 'Diagnóstico Técnico Final *',
-                        hintText: 'Causa raíz identificada durante la revisión...',
+                        hintText:
+                            'Causa raíz identificada durante la revisión...',
                         border: OutlineInputBorder(),
                         isDense: true,
                       ),
@@ -343,7 +411,8 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                       maxLines: 3,
                       decoration: const InputDecoration(
                         labelText: 'Trabajo Realizado y Solución *',
-                        hintText: 'Acciones correctivas, ajustes, calibración y pruebas realizadas...',
+                        hintText:
+                            'Acciones correctivas, ajustes, calibración y pruebas realizadas...',
                         border: OutlineInputBorder(),
                         isDense: true,
                       ),
@@ -357,7 +426,8 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                       maxLines: 2,
                       decoration: const InputDecoration(
                         labelText: 'Recomendaciones al Cliente (Opcional)',
-                        hintText: 'Condiciones de operación, fechas de mantenimiento sugeridas...',
+                        hintText:
+                            'Condiciones de operación, fechas de mantenimiento sugeridas...',
                         border: OutlineInputBorder(),
                         isDense: true,
                       ),
@@ -371,12 +441,18 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                       children: [
                         const Text(
                           'Refacciones Físicas Empleadas',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                          ),
                         ),
                         if (_serviceOrder?.partsUsed.isNotEmpty == true)
                           Text(
                             '${_serviceOrder!.partsUsed.length} registradas',
-                            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                       ],
                     ),
@@ -392,7 +468,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                         child: const Center(
                           child: Text(
                             'No se han registrado refacciones consumidas de almacén.',
-                            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                         ),
                       )
@@ -401,11 +480,21 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                         (p) => ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.settings_suggest, size: 20, color: Color(0xFF0D9488)),
-                          title: Text(p.productName ?? p.productId, style: const TextStyle(fontSize: 12.5)),
+                          leading: const Icon(
+                            Icons.settings_suggest,
+                            size: 20,
+                            color: Color(0xFF0A5E9B),
+                          ),
+                          title: Text(
+                            p.productName ?? p.productId,
+                            style: const TextStyle(fontSize: 12.5),
+                          ),
                           trailing: Text(
                             'Cant: ${p.quantity}',
-                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12.5,
+                            ),
                           ),
                         ),
                       ),
@@ -451,7 +540,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                               flex: 2,
                               child: TextField(
                                 controller: _partQtyController,
-                                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    ),
                                 decoration: const InputDecoration(
                                   hintText: 'Cant',
                                   isDense: true,
@@ -461,7 +553,10 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                               ),
                             ),
                             IconButton(
-                              icon: const Icon(Icons.add_circle, color: Color(0xFF0D9488)),
+                              icon: const Icon(
+                                Icons.add_circle,
+                                color: Color(0xFF0A5E9B),
+                              ),
                               onPressed: _isSubmitting ? null : _registerPart,
                             ),
                           ],
@@ -482,14 +577,19 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                               ? const SizedBox(
                                   width: 16,
                                   height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
                                 )
                               : const Text('Completar Orden de Servicio'),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0D9488),
+                            backgroundColor: const Color(0xFF0A5E9B),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                       )
@@ -503,14 +603,19 @@ class _AdminCompleteServiceOrderSheetState extends State<AdminCompleteServiceOrd
                               ? const SizedBox(
                                   width: 16,
                                   height: 16,
-                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
                                 )
                               : const Text('Cerrar Ticket Definitivamente'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF334155),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
                         ),
                       ),

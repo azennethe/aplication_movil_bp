@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../services/question_service.dart';
 import 'ask_question_screen.dart';
 import 'product_detail_screen.dart';
@@ -14,9 +15,9 @@ class SingleQuestionScreen extends StatefulWidget {
 }
 
 class _SingleQuestionScreenState extends State<SingleQuestionScreen> {
-  static const _kPrimary = Color(0xFF0D9488);
-  static const _kNavy = Color(0xFF1E3A5F);
-  static const _kGreyBg = Color(0xFFF8FAFC);
+  static const _kPrimary = AppColors.primary;
+  static const _kNavy = AppColors.textPrimary;
+  static const _kGreyBg = AppColors.background;
   static const _kTextDark = Color(0xFF1A1A1A);
   static const _kTextGrey = Color(0xFF757575);
 

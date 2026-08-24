@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../services/cart_service.dart';
 import '../../../services/registration_gate_service.dart';
 
@@ -24,8 +25,8 @@ class _Step3PhoneScreenState extends State<Step3PhoneScreen> {
   String _currentView = 'input';
   String _fullPhone = '';
 
-  static const _primaryColor = Color(0xFF0D9488);
-  static const _greyBg = Color(0xFFF8FAFC);
+  static const _primaryColor = AppColors.primary;
+  static const _greyBg = AppColors.background;
 
   Future<void> _sendSmsOtp() async {
     final phone = _phoneController.text.trim().replaceAll(' ', '');
@@ -177,8 +178,7 @@ class _Step3PhoneScreenState extends State<Step3PhoneScreen> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(
-        brightness: Brightness.light,
+      data: Theme.of(context).copyWith(
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,
@@ -341,7 +341,10 @@ class _Step3PhoneScreenState extends State<Step3PhoneScreen> {
             final navigator = Navigator.of(context);
             if (Supabase.instance.client.auth.currentUser != null) {
               try {
-                await RegistrationGateService.saveContactPhone(null, skipped: true);
+                await RegistrationGateService.saveContactPhone(
+                  null,
+                  skipped: true,
+                );
                 await Supabase.instance.client.auth.updateUser(
                   UserAttributes(data: {'phone_skipped': true}),
                 );

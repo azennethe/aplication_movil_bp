@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'core/theme/app_theme.dart';
 import 'models/payment_test_result.dart';
 import 'screens/payment/payment_result_screen.dart';
 import 'services/payment_deep_link_service.dart';
@@ -161,85 +162,7 @@ class _GoMedicalAppState extends State<GoMedicalApp> {
       navigatorKey: appNavigatorKey,
       title: 'Go Medical',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-        colorScheme: const ColorScheme(
-          brightness: Brightness.light,
-          primary: Color(0xFF0D9488),
-          onPrimary: Colors.white,
-          secondary: Color(0xFF0F172A),
-          onSecondary: Colors.white,
-          tertiary: Color(0xFF10B981),
-          onTertiary: Colors.white,
-          error: Color(0xFFF43F5E),
-          onError: Colors.white,
-          surface: Color(0xFFF8FAFC),
-          onSurface: Color(0xFF0F172A),
-        ),
-        appBarTheme: const AppBarTheme(
-          titleSpacing: 4,
-          centerTitle: false,
-          elevation: 0,
-          scrolledUnderElevation: 0,
-          surfaceTintColor: Colors.transparent,
-        ),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 2,
-          shadowColor: Colors.black.withValues(alpha: 0.04),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        textTheme: const TextTheme(
-          displayLarge: TextStyle(
-            fontFamily: 'Inter',
-            color: Color(0xFF0F172A),
-          ),
-          displayMedium: TextStyle(
-            fontFamily: 'Inter',
-            color: Color(0xFF0F172A),
-          ),
-          displaySmall: TextStyle(
-            fontFamily: 'Inter',
-            color: Color(0xFF0F172A),
-          ),
-          headlineLarge: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
-          ),
-          headlineMedium: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
-          ),
-          headlineSmall: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF0F172A),
-          ),
-          titleLarge: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF0F172A),
-          ),
-          titleMedium: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF0F172A),
-          ),
-          titleSmall: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF0F172A),
-          ),
-          bodyLarge: TextStyle(fontFamily: 'Inter', color: Color(0xFF1E293B)),
-          bodyMedium: TextStyle(fontFamily: 'Inter', color: Color(0xFF334155)),
-          bodySmall: TextStyle(fontFamily: 'Inter', color: Color(0xFF64748B)),
-        ),
-      ),
+      theme: AppTheme.light,
       home: Constants.hasSupabaseConfig
           ? const AuthGate()
           : const MissingConfigScreen(),

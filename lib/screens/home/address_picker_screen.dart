@@ -6,11 +6,12 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import '../../core/theme/app_colors.dart';
 import '../../services/address_service.dart';
 
 // Colores locales (no conflictan con home_screen.dart)
-const _kPrimaryAddr = Color(0xFF0D9488);
-const _kNavyAddr = Color(0xFF1E3A5F);
+const _kPrimaryAddr = AppColors.primary;
+const _kNavyAddr = AppColors.textPrimary;
 
 class AddressPickerScreen extends StatefulWidget {
   const AddressPickerScreen({super.key});

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../services/cart_service.dart';
 import '../../../utils/price_formatter.dart';
 import '../../../services/address_service.dart';
@@ -9,7 +10,7 @@ import '../home_screen.dart';
 import '../widgets/checkout_sheet.dart';
 import '../../product/product_detail_screen.dart';
 
-const _kPrimary = Color(0xFF0D9488);
+const _kPrimary = AppColors.primary;
 
 class CartTab extends StatefulWidget {
   const CartTab({super.key});

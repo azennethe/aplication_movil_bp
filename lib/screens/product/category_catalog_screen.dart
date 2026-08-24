@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../models/catalog_category.dart';
 import '../../models/product.dart';
 import '../../services/product_service.dart';
@@ -7,8 +8,8 @@ import '../../utils/ui_helpers.dart';
 import '../../widgets/load_error_state.dart';
 import '../home/widgets/product_card.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
 
 class CategoryCatalogScreen extends StatefulWidget {
   const CategoryCatalogScreen({super.key, required this.category});

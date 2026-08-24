@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../models/product.dart';
 import '../../services/review_service.dart';
 import '../../utils/ui_helpers.dart';
@@ -15,9 +16,9 @@ class ReviewsScreen extends StatefulWidget {
 }
 
 class _ReviewsScreenState extends State<ReviewsScreen> {
-  static const _primary = Color(0xFF0D9488);
-  static const _navy = Color(0xFF172B4D);
-  static const _background = Color(0xFFF5F7FA);
+  static const _primary = AppColors.primary;
+  static const _navy = AppColors.textPrimary;
+  static const _background = AppColors.background;
   static const _border = Color(0xFFE5E7EB);
   static const _star = Color(0xFFF6B800);
 

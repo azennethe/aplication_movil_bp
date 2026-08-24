@@ -35,7 +35,7 @@ class ServiceCompletionCard extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Color(0xFF0D9488), width: 1.5),
+        side: const BorderSide(color: Color(0xFF0A5E9B), width: 1.5),
       ),
       color: const Color(0xFFF0FDFA),
       margin: const EdgeInsets.symmetric(vertical: 8),
@@ -53,7 +53,11 @@ class ServiceCompletionCard extends StatelessWidget {
                     color: const Color(0xFFCCFBF1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: const Icon(Icons.verified, color: Color(0xFF0F766E), size: 22),
+                  child: const Icon(
+                    Icons.verified,
+                    color: Color(0xFF0F766E),
+                    size: 22,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -69,7 +73,10 @@ class ServiceCompletionCard extends StatelessWidget {
                       ),
                       Text(
                         'Concluido: ${_formatDate(serviceCompletion.completedAt)}',
-                        style: const TextStyle(fontSize: 12, color: Color(0xFF0F766E)),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Color(0xFF0F766E),
+                        ),
                       ),
                     ],
                   ),
@@ -79,29 +86,47 @@ class ServiceCompletionCard extends StatelessWidget {
             const Divider(color: Color(0xFF99F6E4), height: 24),
 
             // Diagnóstico Técnico
-            if (serviceCompletion.diagnosis != null && serviceCompletion.diagnosis!.isNotEmpty) ...[
+            if (serviceCompletion.diagnosis != null &&
+                serviceCompletion.diagnosis!.isNotEmpty) ...[
               const Text(
                 'Diagnóstico Técnico Final:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF115E59)),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: Color(0xFF115E59),
+                ),
               ),
               const SizedBox(height: 3),
               Text(
                 serviceCompletion.diagnosis!,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF1F2937), height: 1.3),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF1F2937),
+                  height: 1.3,
+                ),
               ),
               const SizedBox(height: 12),
             ],
 
             // Trabajo Realizado y Solución
-            if (serviceCompletion.solution != null && serviceCompletion.solution!.isNotEmpty) ...[
+            if (serviceCompletion.solution != null &&
+                serviceCompletion.solution!.isNotEmpty) ...[
               const Text(
                 'Trabajo Realizado y Solución:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF115E59)),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: Color(0xFF115E59),
+                ),
               ),
               const SizedBox(height: 3),
               Text(
                 serviceCompletion.solution!,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF1F2937), height: 1.3),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF1F2937),
+                  height: 1.3,
+                ),
               ),
               const SizedBox(height: 12),
             ],
@@ -111,12 +136,20 @@ class ServiceCompletionCard extends StatelessWidget {
                 serviceCompletion.recommendations!.isNotEmpty) ...[
               const Text(
                 'Recomendaciones del Especialista:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF115E59)),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: Color(0xFF115E59),
+                ),
               ),
               const SizedBox(height: 3),
               Text(
                 serviceCompletion.recommendations!,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF1F2937), height: 1.3),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: Color(0xFF1F2937),
+                  height: 1.3,
+                ),
               ),
               const SizedBox(height: 12),
             ],
@@ -125,7 +158,11 @@ class ServiceCompletionCard extends StatelessWidget {
             if (hasParts) ...[
               const Text(
                 'Refacciones / Materiales Utilizados:',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF115E59)),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: Color(0xFF115E59),
+                ),
               ),
               const SizedBox(height: 6),
               ...serviceCompletion.partsUsed.map(
@@ -133,17 +170,29 @@ class ServiceCompletionCard extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 4),
                   child: Row(
                     children: [
-                      const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFF0D9488)),
+                      const Icon(
+                        Icons.check_circle_outline,
+                        size: 16,
+                        color: Color(0xFF0A5E9B),
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          part.productName ?? 'Refacción biomédica (${part.productId})',
-                          style: const TextStyle(fontSize: 12.5, color: Color(0xFF374151)),
+                          part.productName ??
+                              'Refacción biomédica (${part.productId})',
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: Color(0xFF374151),
+                          ),
                         ),
                       ),
                       Text(
                         'Cant: ${part.quantity}',
-                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12, color: Color(0xFF115E59)),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                          color: Color(0xFF115E59),
+                        ),
                       ),
                     ],
                   ),
@@ -156,11 +205,18 @@ class ServiceCompletionCard extends StatelessWidget {
             if (serviceCompletion.assignedTechnicianName != null) ...[
               Row(
                 children: [
-                  const Icon(Icons.engineering, size: 16, color: Color(0xFF0D9488)),
+                  const Icon(
+                    Icons.engineering,
+                    size: 16,
+                    color: Color(0xFF0A5E9B),
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     'Técnico Responsable: ${serviceCompletion.assignedTechnicianName}',
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF4B5563)),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF4B5563),
+                    ),
                   ),
                 ],
               ),
@@ -177,18 +233,36 @@ class ServiceCompletionCard extends StatelessWidget {
                       ? const SizedBox(
                           width: 16,
                           height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFF0F766E)),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Color(0xFF0F766E),
+                          ),
                         )
-                      : const Icon(Icons.picture_as_pdf, color: Color(0xFF0F766E), size: 18),
+                      : const Icon(
+                          Icons.picture_as_pdf,
+                          color: Color(0xFF0F766E),
+                          size: 18,
+                        ),
                   label: Text(
-                    isDownloadingPdf ? 'Generando documento...' : 'Descargar Orden de Servicio Oficial (PDF)',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5, color: Color(0xFF0F766E)),
+                    isDownloadingPdf
+                        ? 'Generando documento...'
+                        : 'Descargar Orden de Servicio Oficial (PDF)',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12.5,
+                      color: Color(0xFF0F766E),
+                    ),
                   ),
                   style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF0D9488), width: 1.2),
+                    side: const BorderSide(
+                      color: Color(0xFF0A5E9B),
+                      width: 1.2,
+                    ),
                     backgroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
                   ),
                 ),
               ),

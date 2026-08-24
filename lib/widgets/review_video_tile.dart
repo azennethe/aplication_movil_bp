@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
+import '../core/theme/app_colors.dart';
 import '../utils/ui_helpers.dart';
 
 class ReviewVideoTile extends StatelessWidget {
@@ -22,7 +23,7 @@ class ReviewVideoTile extends StatelessWidget {
     final trustedUrl = UiHelpers.sanitizeTrustedRemoteUrl(url);
 
     return Material(
-      color: const Color(0xFF172B4D),
+      color: AppColors.textPrimary,
       borderRadius: borderRadius,
       child: InkWell(
         onTap: trustedUrl == null
@@ -120,7 +121,7 @@ class _ReviewVideoDialogState extends State<_ReviewVideoDialog> {
             const SizedBox(
               height: 240,
               child: Center(
-                child: CircularProgressIndicator(color: Color(0xFF0D9488)),
+                child: CircularProgressIndicator(color: AppColors.accent),
               ),
             )
           else
@@ -148,7 +149,7 @@ class _ReviewVideoDialogState extends State<_ReviewVideoDialog> {
                         _controller,
                         allowScrubbing: true,
                         colors: const VideoProgressColors(
-                          playedColor: Color(0xFF0D9488),
+                          playedColor: AppColors.accent,
                           bufferedColor: Colors.white38,
                           backgroundColor: Colors.white24,
                         ),

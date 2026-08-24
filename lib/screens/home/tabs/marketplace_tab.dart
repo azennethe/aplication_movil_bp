@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../models/catalog_category.dart';
 import '../../../models/product.dart';
 import '../../../services/catalog_service.dart';
@@ -23,9 +24,6 @@ import '../widgets/product_card.dart';
 import '../widgets/promotion_cards_section.dart';
 import '../widgets/abandoned_cart_dialog.dart';
 import '../../../widgets/load_error_state.dart';
-
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
 
 class MouseDragScrollBehavior extends MaterialScrollBehavior {
   @override
@@ -317,15 +315,19 @@ class MarketplaceTabState extends State<MarketplaceTab> {
           children: [
             Icon(icon, color: color, size: 18),
             const SizedBox(width: 6),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.bold,
-                color: _kNavy,
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 14.5,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             GestureDetector(
               onTap: onTap,
               child: Container(
@@ -335,6 +337,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       'Ver todo',
@@ -414,7 +417,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                 ? const _MarketplaceLoadingBody()
                 : isOffline
                 ? RefreshIndicator(
-                    color: _kPrimary,
+                    color: AppColors.primary,
                     backgroundColor: Colors.white,
                     displacement: 42,
                     triggerMode: RefreshIndicatorTriggerMode.onEdge,
@@ -436,7 +439,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                     ),
                   )
                 : RefreshIndicator(
-                    color: _kPrimary,
+                    color: AppColors.primary,
                     backgroundColor: Colors.white,
                     displacement: 42,
                     triggerMode: RefreshIndicatorTriggerMode.onEdge,
@@ -538,7 +541,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.bold,
-                                    color: _kNavy,
+                                    color: AppColors.textPrimary,
                                   ),
                                 ),
                               ),
@@ -574,11 +577,14 @@ class MarketplaceTabState extends State<MarketplaceTab> {
   }
 
   Widget _header() => Container(
-    color: _kPrimary,
+    decoration: const BoxDecoration(
+      color: AppColors.primary,
+      borderRadius: BorderRadius.vertical(bottom: Radius.circular(18)),
+    ),
     child: SafeArea(
       bottom: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -597,6 +603,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: AppColors.primaryLight),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: 0.06),
@@ -609,15 +616,20 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                         children: [
                           Icon(
                             Icons.search,
-                            color: Colors.grey.shade500,
+                            color: AppColors.primary,
                             size: 20,
                           ),
                           const SizedBox(width: 10),
-                          Text(
-                            'Buscar equipo médico',
-                            style: TextStyle(
-                              color: Colors.grey.shade500,
-                              fontSize: 14,
+                          const Expanded(
+                            child: Text(
+                              'Buscar equipo médico',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: AppColors.textSecondary,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ],
@@ -640,7 +652,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                       return Badge(
                         isLabelVisible: count > 0,
                         label: Text(count.toString()),
-                        backgroundColor: _kNavy,
+                        backgroundColor: AppColors.accent,
                         textColor: Colors.white,
                         child: const Icon(
                           Icons.request_quote_outlined,
@@ -672,7 +684,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                       return Badge(
                         isLabelVisible: count > 0,
                         label: Text(count > 99 ? '99+' : count.toString()),
-                        backgroundColor: const Color(0xFFEF4444),
+                        backgroundColor: AppColors.danger,
                         textColor: Colors.white,
                         child: const Icon(
                           Icons.notifications_outlined,
@@ -704,6 +716,9 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                 ),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.15),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.24),
+                  ),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -756,13 +771,10 @@ class MarketplaceTabState extends State<MarketplaceTab> {
 
   Color _categoryColor(int index) {
     const colors = [
-      Color(0xFF0D9488),
-      Color(0xFF2563EB),
-      Color(0xFF0891B2),
-      Color(0xFFDB2777),
-      Color(0xFF7C3AED),
-      Color(0xFF16A34A),
-      Color(0xFFEA580C),
+      AppColors.primary,
+      AppColors.accent,
+      AppColors.primaryDark,
+      AppColors.accentDark,
     ];
     return colors[index % colors.length];
   }
@@ -807,7 +819,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
     final categories = _quickCategories();
     return Container(
       height: 84,
-      color: Colors.white,
+      color: AppColors.background,
       child: ScrollConfiguration(
         behavior: MouseDragScrollBehavior(),
         child: ListView.builder(
@@ -841,7 +853,9 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                         width: active ? 44 : 42,
                         height: active ? 44 : 42,
                         decoration: BoxDecoration(
-                          color: color.withValues(alpha: active ? 0.16 : 0.10),
+                          color: active
+                              ? AppColors.primary
+                              : color.withValues(alpha: 0.10),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: color.withValues(
@@ -851,7 +865,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                         ),
                         child: Icon(
                           _categoryIcon(category.slug),
-                          color: color,
+                          color: active ? AppColors.textOnPrimary : color,
                           size: 22,
                         ),
                       ),
@@ -863,8 +877,8 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: active
-                              ? const Color(0xFF6B7280)
-                              : const Color(0xFF374151),
+                              ? AppColors.primary
+                              : AppColors.textPrimary,
                           fontSize: 10.5,
                           fontWeight: active
                               ? FontWeight.w800
@@ -878,7 +892,7 @@ class MarketplaceTabState extends State<MarketplaceTab> {
                         width: active ? 24 : 0,
                         height: 3,
                         decoration: BoxDecoration(
-                          color: active ? color : Colors.transparent,
+                          color: active ? AppColors.accent : Colors.transparent,
                           borderRadius: BorderRadius.circular(999),
                         ),
                       ),
@@ -909,8 +923,8 @@ class _MarketplaceLoadingBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const ColoredBox(
-      color: Colors.white,
-      child: Center(child: CircularProgressIndicator(color: _kPrimary)),
+      color: AppColors.background,
+      child: Center(child: CircularProgressIndicator(color: AppColors.accent)),
     );
   }
 }

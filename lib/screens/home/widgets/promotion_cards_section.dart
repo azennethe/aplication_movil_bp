@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../models/product.dart';
 import '../../../models/promotion_banner.dart';
 import '../../../services/product_service.dart';
 import '../../../services/promotion_banner_service.dart';
 import 'promotion_navigation.dart';
-
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
 
 class PromotionCardsSection extends StatefulWidget {
   const PromotionCardsSection({
@@ -116,12 +114,16 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
             padding: EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                Icon(Icons.local_offer_outlined, color: _kPrimary, size: 19),
+                Icon(
+                  Icons.local_offer_outlined,
+                  color: AppColors.primary,
+                  size: 19,
+                ),
                 SizedBox(width: 7),
                 Text(
                   'Promociones',
                   style: TextStyle(
-                    color: _kNavy,
+                    color: AppColors.textPrimary,
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -151,10 +153,11 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
     final productId = creative.productId?.trim();
     final product = productId == null ? null : _productsById[productId];
     final background = _parseColor(creative.primaryColor, Colors.white);
-    final textColor = _parseColor(creative.textColor, _kNavy);
-    final accent = _parseColor(creative.accentColor, _kPrimary);
+    final textColor = _parseColor(creative.textColor, AppColors.textPrimary);
+    final accent = _parseColor(creative.accentColor, AppColors.accent);
     final isBackground = displayCard.assetRole?.toLowerCase() == 'background';
-    final isSquareRender = creative.isFinalRender ||
+    final isSquareRender =
+        creative.isFinalRender ||
         (displayCard.assetRole?.toLowerCase() == 'final_render');
     final cardWidth = isSquareRender ? 184.0 : 292.0;
     final imageFit = isSquareRender
@@ -168,7 +171,7 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
-          side: const BorderSide(color: Color(0xFFE2E8F0)),
+          side: const BorderSide(color: AppColors.divider),
         ),
         child: InkWell(
           onTap:
@@ -190,7 +193,7 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
                   if (progress == null) return child;
                   return const Center(
                     child: CircularProgressIndicator(
-                      color: _kPrimary,
+                      color: AppColors.accent,
                       strokeWidth: 2,
                     ),
                   );
@@ -198,7 +201,7 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
                 errorBuilder: (_, _, _) => const Center(
                   child: Icon(
                     Icons.image_not_supported_outlined,
-                    color: Colors.grey,
+                    color: AppColors.textDisabled,
                     size: 32,
                   ),
                 ),
@@ -309,11 +312,14 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
       height: 122,
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFF1F5F9),
+        color: AppColors.surfaceSoft,
         borderRadius: BorderRadius.circular(8),
       ),
       child: const Center(
-        child: CircularProgressIndicator(color: _kPrimary, strokeWidth: 2),
+        child: CircularProgressIndicator(
+          color: AppColors.accent,
+          strokeWidth: 2,
+        ),
       ),
     );
   }
@@ -324,9 +330,9 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
       margin: const EdgeInsets.fromLTRB(12, 12, 12, 4),
       padding: const EdgeInsets.only(left: 14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.surfaceSoft,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: AppColors.divider),
       ),
       child: Row(
         children: [
@@ -334,7 +340,7 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
             child: Text(
               'No pudimos cargar las tarjetas promocionales.',
               style: TextStyle(
-                color: _kNavy,
+                color: AppColors.textPrimary,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),
@@ -343,7 +349,7 @@ class _PromotionCardsSectionState extends State<PromotionCardsSection> {
           IconButton(
             tooltip: 'Reintentar',
             onPressed: () => _load(forceRefresh: true),
-            icon: const Icon(Icons.refresh, color: _kPrimary),
+            icon: const Icon(Icons.refresh, color: AppColors.primary),
           ),
         ],
       ),

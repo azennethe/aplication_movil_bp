@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart' as google_sign_in_lib;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/registration_gate_service.dart';
+import '../../core/theme/app_colors.dart';
 import '../../utils/constants.dart';
 import '../home/home_screen.dart';
 import 'registration_flow/registration_checklist_screen.dart';
@@ -32,8 +33,8 @@ class _LoginScreenState extends State<LoginScreen>
   late final Animation<Offset> _slideUpAnim;
   late final Animation<Offset> _slideDownAnim;
 
-  static const _primaryColor = Color(0xFF0D9488); // Teal de Go Medical
-  static const _greyBg = Color(0xFFF8FAFC);
+  static const _primaryColor = AppColors.primary;
+  static const _greyBg = AppColors.background;
 
   @override
   void initState() {
@@ -228,8 +229,7 @@ class _LoginScreenState extends State<LoginScreen>
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(
-        brightness: Brightness.light,
+      data: Theme.of(context).copyWith(
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,
@@ -690,11 +690,11 @@ class LoginBackgroundPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint1 = Paint()
-      ..color = const Color(0xFF0D9488).withValues(alpha: 0.05)
+      ..color = AppColors.primary.withValues(alpha: 0.05)
       ..style = PaintingStyle.fill;
 
     final paint2 = Paint()
-      ..color = const Color(0xFF0D9488).withValues(alpha: 0.03)
+      ..color = AppColors.accent.withValues(alpha: 0.03)
       ..style = PaintingStyle.fill;
 
     // Top Right Wave

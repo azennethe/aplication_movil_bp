@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../services/address_service.dart';
 import '../../../services/cart_service.dart';
 import '../../../services/mercado_pago_test_service.dart';
@@ -8,9 +9,9 @@ import '../../../services/shipping_quote_service.dart';
 import '../../../utils/price_formatter.dart';
 import '../../../widgets/standard_section_header.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
-const _kBg = Color(0xFFF8FAFC);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
+const _kBg = AppColors.background;
 const _shippingProcessingRetryDelay = Duration(seconds: 2);
 const _shippingProcessingMaxRetries = 3;
 
@@ -409,7 +410,7 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text('Abriendo Mercado Pago...'),
-          backgroundColor: const Color(0xFF0D9488),
+          backgroundColor: AppColors.primary,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -1380,7 +1381,7 @@ class _CheckoutSheetState extends State<CheckoutSheet> {
                     Icon(
                       Icons.lock_outline_rounded,
                       size: 16,
-                      color: Color(0xFF0D9488),
+                      color: Color(0xFF0A5E9B),
                     ),
                     SizedBox(width: 8),
                     Expanded(

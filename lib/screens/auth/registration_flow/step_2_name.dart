@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../services/registration_gate_service.dart';
+import '../../../core/theme/app_colors.dart';
 
 class Step2NameScreen extends StatefulWidget {
   const Step2NameScreen({super.key});
@@ -14,8 +15,8 @@ class _Step2NameScreenState extends State<Step2NameScreen> {
   final _apellidoController = TextEditingController();
   bool _isLoading = false;
 
-  static const _primaryColor = Color(0xFF0D9488);
-  static const _greyBg = Color(0xFFF8FAFC);
+  static const _primaryColor = AppColors.primary;
+  static const _greyBg = AppColors.background;
 
   Future<void> _saveName() async {
     final nombre = _nombreController.text.trim();
@@ -39,9 +40,7 @@ class _Step2NameScreenState extends State<Step2NameScreen> {
       }
 
       if (mounted) {
-        Navigator.of(
-          context,
-        ).pop({'success': true, 'name': fullName});
+        Navigator.of(context).pop({'success': true, 'name': fullName});
       }
     } catch (e) {
       if (mounted) {
@@ -67,8 +66,7 @@ class _Step2NameScreenState extends State<Step2NameScreen> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(
-        brightness: Brightness.light,
+      data: Theme.of(context).copyWith(
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,

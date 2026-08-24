@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 class Step1EmailScreen extends StatefulWidget {
   const Step1EmailScreen({super.key});
@@ -10,8 +11,8 @@ class Step1EmailScreen extends StatefulWidget {
 class _Step1EmailScreenState extends State<Step1EmailScreen> {
   final _emailController = TextEditingController();
 
-  static const _primaryColor = Color(0xFF0D9488);
-  static const _greyBg = Color(0xFFF8FAFC);
+  static const _primaryColor = AppColors.primary;
+  static const _greyBg = AppColors.background;
 
   void _continueWithEmail() {
     final email = _emailController.text.trim();
@@ -34,8 +35,7 @@ class _Step1EmailScreenState extends State<Step1EmailScreen> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(
-        brightness: Brightness.light,
+      data: Theme.of(context).copyWith(
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,

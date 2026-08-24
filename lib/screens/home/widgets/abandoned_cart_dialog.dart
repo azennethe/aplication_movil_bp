@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/theme/app_colors.dart';
+
 class AbandonedCartDialog extends StatefulWidget {
   final String cartId;
   final VoidCallback onGoToCart;
@@ -48,12 +50,12 @@ class _AbandonedCartDialogState extends State<AbandonedCartDialog> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFF0D9488).withValues(alpha: 0.08),
+                color: AppColors.primary.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.shopping_cart_outlined,
-                color: Color(0xFF0D9488),
+                color: AppColors.primary,
                 size: 56,
               ),
             ),
@@ -63,7 +65,7 @@ class _AbandonedCartDialogState extends State<AbandonedCartDialog> {
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E3A5F),
+                color: AppColors.textPrimary,
               ),
               textAlign: TextAlign.center,
             ),
@@ -84,7 +86,7 @@ class _AbandonedCartDialogState extends State<AbandonedCartDialog> {
                   padding: EdgeInsets.all(8.0),
                   child: CircularProgressIndicator(
                     valueColor: AlwaysStoppedAnimation<Color>(
-                      Color(0xFF0D9488),
+                      AppColors.primary,
                     ),
                   ),
                 ),
@@ -97,7 +99,7 @@ class _AbandonedCartDialogState extends State<AbandonedCartDialog> {
                     height: 48,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0D9488),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

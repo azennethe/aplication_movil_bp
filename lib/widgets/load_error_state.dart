@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/theme/app_colors.dart';
 import '../utils/ui_helpers.dart';
 
 class LoadErrorState extends StatelessWidget {
@@ -28,9 +29,7 @@ class LoadErrorState extends StatelessWidget {
     final icon = isOffline
         ? Icons.wifi_off_rounded
         : Icons.error_outline_rounded;
-    final accent = isOffline
-        ? const Color(0xFF0D9488)
-        : const Color(0xFFEF4444);
+    final accent = isOffline ? AppColors.primary : AppColors.danger;
 
     return Center(
       child: Padding(
@@ -46,7 +45,7 @@ class LoadErrorState extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E3A5F),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 4),
@@ -59,7 +58,7 @@ class LoadErrorState extends StatelessWidget {
             TextButton(
               onPressed: onRetry,
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF0D9488),
+                foregroundColor: AppColors.primary,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
                   vertical: 10,

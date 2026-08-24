@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../models/product.dart';
 import '../../services/review_service.dart';
 import '../../utils/ui_helpers.dart';
@@ -22,8 +23,8 @@ class WriteReviewScreen extends StatefulWidget {
 }
 
 class _WriteReviewScreenState extends State<WriteReviewScreen> {
-  static const _primary = Color(0xFF0D9488);
-  static const _navy = Color(0xFF172B4D);
+  static const _primary = AppColors.primary;
+  static const _navy = AppColors.textPrimary;
   static const _background = Colors.white;
   static const _border = Color(0xFFD9DEE7);
   static const _star = Color(0xFFF6B800);
@@ -96,8 +97,6 @@ class _WriteReviewScreenState extends State<WriteReviewScreen> {
       if (mounted) setState(() => _isUploadingPhoto = false);
     }
   }
-
-
 
   Future<void> _showLimitWarning({
     required IconData icon,
@@ -700,8 +699,6 @@ class _MediaPickerButton extends StatelessWidget {
     );
   }
 }
-
-
 
 class _ReviewPhoto extends StatelessWidget {
   final String url;

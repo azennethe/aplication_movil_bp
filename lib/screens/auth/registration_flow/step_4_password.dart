@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/theme/app_colors.dart';
 
 class Step4PasswordScreen extends StatefulWidget {
   final String userName;
@@ -16,8 +17,8 @@ class _Step4PasswordScreenState extends State<Step4PasswordScreen> {
   bool _obscure1 = true;
   bool _obscure2 = true;
 
-  static const _primaryColor = Color(0xFF0D9488);
-  static const _greyBg = Color(0xFFF8FAFC);
+  static const _primaryColor = AppColors.primary;
+  static const _greyBg = AppColors.background;
 
   // Validation rules
   bool get _hasMinLength => _passwordController.text.length >= 8;
@@ -132,8 +133,7 @@ class _Step4PasswordScreenState extends State<Step4PasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(
-        brightness: Brightness.light,
+      data: Theme.of(context).copyWith(
         colorScheme: ColorScheme.fromSeed(
           seedColor: _primaryColor,
           brightness: Brightness.light,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../services/question_service.dart';
 import '../../utils/ui_helpers.dart';
 
@@ -17,9 +18,9 @@ class AskQuestionScreen extends StatefulWidget {
 }
 
 class _AskQuestionScreenState extends State<AskQuestionScreen> {
-  static const _kPrimary = Color(0xFF0D9488);
-  static const _kNavy = Color(0xFF1E3A5F);
-  static const _kGreyBg = Color(0xFFF8FAFC);
+  static const _kPrimary = AppColors.primary;
+  static const _kNavy = AppColors.textPrimary;
+  static const _kGreyBg = AppColors.background;
 
   final TextEditingController _questionController = TextEditingController();
   bool _isSending = false;
@@ -90,18 +91,9 @@ class _AskQuestionScreenState extends State<AskQuestionScreen> {
             fontSize: 18,
           ),
         ),
-        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF0D9488), Color(0xFF0F766E)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
+        backgroundColor: AppColors.primary,
       ),
       body: SafeArea(
         child: SingleChildScrollView(

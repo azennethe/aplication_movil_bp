@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/service_ticket.dart';
 import '../../services/ticket_service.dart';
 import '../../services/auth_identity_service.dart';
@@ -11,7 +12,7 @@ import '../home/home_screen.dart';
 import '../../widgets/load_error_state.dart';
 import '../../widgets/standard_section_header.dart';
 
-const _kPrimary = Color(0xFF0D9488);
+const _kPrimary = AppColors.primary;
 
 class TicketsListScreen extends StatefulWidget {
   const TicketsListScreen({super.key});
@@ -31,6 +32,7 @@ class _TicketsListScreenState extends State<TicketsListScreen>
     ('all', 'Todos'),
     ('open', 'Abiertos'),
     ('in_progress', 'En Progreso'),
+    ('paused_compatible', 'En pausa'),
     ('resolved', 'Resueltos'),
     ('closed', 'Cerrados'),
   ];
@@ -114,6 +116,11 @@ class _TicketsListScreenState extends State<TicketsListScreen>
 
   List<ServiceTicket> get _filtered {
     if (_filterStatus == 'all') return _tickets;
+    if (_filterStatus == 'paused_compatible') {
+      return _tickets
+          .where((t) => t.status == 'paused' || t.status == 'waiting_parts')
+          .toList();
+    }
     return _tickets.where((t) => t.status == _filterStatus).toList();
   }
 
@@ -122,6 +129,9 @@ class _TicketsListScreenState extends State<TicketsListScreen>
       case 'open':
         return const Color(0xFF3B82F6);
       case 'in_progress':
+        return const Color(0xFFF59E0B);
+      case 'waiting_parts':
+      case 'paused':
         return const Color(0xFFF59E0B);
       case 'resolved':
         return const Color(0xFF16A34A);
@@ -379,7 +389,7 @@ class _TicketCard extends StatelessWidget {
                       ticket.ticketNumber,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1E3A5F),
+                        color: Color(0xFF0A5E9B),
                         fontSize: 13.5,
                       ),
                     ),

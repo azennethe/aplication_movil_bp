@@ -2,14 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../models/promotion_banner.dart';
 import '../../../models/product.dart';
 import '../../../services/product_service.dart';
 import '../../../services/promotion_banner_service.dart';
 import 'promotion_navigation.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
+const _kPrimary = Color(0xFF0A5E9B);
+const _kNavy = Color(0xFF0A5E9B);
 const _kBannerAspectRatio = 8 / 3; // 1600 x 600 px (2.6667:1)
 const _kBannerInterval = Duration(seconds: 3);
 const _kInitialBannerPage = 100000;
@@ -292,7 +293,7 @@ class _BannerCarouselState extends State<BannerCarousel>
     final overlayProduct = isManualFinalHero ? null : product;
     final backgroundColor = _parseColor(banner.primaryColor, Colors.white);
     final textColor = _parseColor(banner.textColor, Colors.white);
-    final accentColor = _parseColor(banner.accentColor, _kPrimary);
+    final accentColor = _parseColor(banner.accentColor, AppColors.accent);
     final showOverlay =
         !isManualFinalHero &&
         !banner.isFinalRender &&
@@ -483,7 +484,7 @@ class _BannerCarouselState extends State<BannerCarousel>
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF1F5F9),
+                  color: AppColors.surfaceSoft,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: _bannerLoadingPlaceholder(),
@@ -501,18 +502,18 @@ class _BannerCarouselState extends State<BannerCarousel>
       margin: const EdgeInsets.fromLTRB(10, 10, 10, 4),
       padding: const EdgeInsets.symmetric(horizontal: 18),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
+        color: AppColors.surfaceSoft,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
         children: [
-          const Icon(Icons.image_outlined, color: _kNavy),
+          const Icon(Icons.image_outlined, color: AppColors.primary),
           const SizedBox(width: 12),
           const Expanded(
             child: Text(
               'No pudimos cargar las promociones.',
               style: TextStyle(
-                color: _kNavy,
+                color: AppColors.textPrimary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),
@@ -521,7 +522,7 @@ class _BannerCarouselState extends State<BannerCarousel>
           IconButton(
             tooltip: 'Reintentar',
             onPressed: () => _loadBanners(forceRefresh: true),
-            icon: const Icon(Icons.refresh, color: _kPrimary),
+            icon: const Icon(Icons.refresh, color: AppColors.primary),
           ),
         ],
       ),

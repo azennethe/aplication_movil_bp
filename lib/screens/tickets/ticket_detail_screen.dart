@@ -7,6 +7,7 @@ import 'package:video_player/video_player.dart';
 import '../../models/quote.dart';
 import '../../models/service_completion.dart';
 import '../../models/service_order_presentation.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/service_ticket.dart';
 import '../../models/ticket_message.dart';
 import '../../services/admin_quote_service.dart';
@@ -20,10 +21,10 @@ import '../../widgets/service_completion_card.dart';
 import '../profile/orders_screen.dart';
 import 'admin_create_quote_sheet.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
-const _kBg = Color(0xFFF8FAFC);
-const _kRed = Color(0xFFEF4444);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
+const _kBg = AppColors.background;
+const _kRed = AppColors.danger;
 
 class TicketDetailScreen extends StatefulWidget {
   final String? ticketId;
@@ -562,6 +563,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
       case 'open':
         return const Color(0xFF3B82F6);
       case 'in_progress':
+        return const Color(0xFFF59E0B);
+      case 'waiting_parts':
+      case 'paused':
         return const Color(0xFFF59E0B);
       case 'resolved':
         return const Color(0xFF16A34A);
@@ -1577,15 +1581,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
             fontSize: 18,
           ),
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF1E3A5F), Color(0xFF0D9488)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-        ),
+        backgroundColor: AppColors.primary,
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
       ),
@@ -2804,7 +2800,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
               ),
               child: const Row(
                 children: [
-                  Icon(Icons.verified, color: Color(0xFF0D9488), size: 20),
+                  Icon(Icons.verified, color: Color(0xFF0A5E9B), size: 20),
                   SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -2839,8 +2835,8 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                 child: OutlinedButton.icon(
                   onPressed: () => _viewConvertedOrder(quote),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF0D9488),
-                    side: const BorderSide(color: Color(0xFF0D9488)),
+                    foregroundColor: const Color(0xFF0A5E9B),
+                    side: const BorderSide(color: Color(0xFF0A5E9B)),
                     padding: const EdgeInsets.symmetric(vertical: 11),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),

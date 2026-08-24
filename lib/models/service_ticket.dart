@@ -156,6 +156,9 @@ class ServiceTicket {
         return 'Abierto';
       case 'in_progress':
         return 'En Progreso';
+      case 'waiting_parts':
+      case 'paused':
+        return 'En pausa';
       case 'resolved':
         return 'Resuelto';
       case 'closed':

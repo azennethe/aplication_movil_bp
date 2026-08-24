@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/theme/app_colors.dart';
 
 class ManageHistoryScreen extends StatefulWidget {
   const ManageHistoryScreen({super.key});
@@ -9,9 +10,9 @@ class ManageHistoryScreen extends StatefulWidget {
 }
 
 class _ManageHistoryScreenState extends State<ManageHistoryScreen> {
-  static const _kPrimary = Color(0xFF0D9488);
-  static const _kNavy = Color(0xFF1E3A5F);
-  static const _kBg = Color(0xFFF8FAFC);
+  static const _kPrimary = AppColors.primary;
+  static const _kNavy = AppColors.textPrimary;
+  static const _kBg = AppColors.background;
 
   bool _historyEnabled = true;
   bool _loading = true;
@@ -133,18 +134,9 @@ class _ManageHistoryScreenState extends State<ManageHistoryScreen> {
             fontSize: 18,
           ),
         ),
-        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF0D9488), Color(0xFF0F766E)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
+        backgroundColor: AppColors.primary,
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator(color: _kPrimary))

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/registration_gate_service.dart';
+import '../../core/theme/app_colors.dart';
 import '../home/home_screen.dart';
 
 class OTPVerificationScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
   final List<FocusNode> _focusNodes = List.generate(6, (_) => FocusNode());
   bool _isLoading = false;
 
-  static const _primaryColor = Color(0xFF0D9488);
+  static const _primaryColor = AppColors.primary;
 
   @override
   void dispose() {

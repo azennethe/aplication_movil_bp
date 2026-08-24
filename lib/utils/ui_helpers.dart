@@ -346,8 +346,8 @@ class UiHelpers {
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: const Color(
-          0xFF0D9488,
-        ), // Color teal de éxito (estilo Biomedica/GoMedical)
+          0xFF1AAF98,
+        ), // Turquesa corporativo para acciones exitosas.
         elevation: 6,
         margin: EdgeInsets.only(bottom: bottomMargin, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -379,7 +379,7 @@ class UiHelpers {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF1E3A5F),
+        backgroundColor: const Color(0xFF0A5E9B),
         elevation: 6,
         margin: EdgeInsets.only(bottom: bottomMargin, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -411,8 +411,8 @@ class UiHelpers {
       SnackBar(
         behavior: SnackBarBehavior.floating,
         backgroundColor: const Color(
-          0xFF0D9488,
-        ), // Teal de éxito (igual al carrito)
+          0xFF1AAF98,
+        ), // Turquesa corporativo para acciones exitosas.
         elevation: 6,
         margin: EdgeInsets.only(bottom: bottomMargin, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -441,7 +441,7 @@ class UiHelpers {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF0D9488), // Teal de éxito
+        backgroundColor: const Color(0xFF1AAF98),
         elevation: 6,
         margin: EdgeInsets.only(bottom: bottomMargin, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -499,7 +499,7 @@ class UiHelpers {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xFF0D9488), // Teal de éxito
+        backgroundColor: const Color(0xFF1AAF98),
         elevation: 6,
         margin: EdgeInsets.only(bottom: bottomMargin, left: 20, right: 20),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/theme/app_colors.dart';
 import '../../services/cart_service.dart';
 import 'otp_verification_screen.dart';
 
@@ -18,7 +19,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _isLoading = false;
   bool _obscurePassword = true;
 
-  static const _primaryColor = Color(0xFF0D9488);
+  static const _primaryColor = AppColors.primary;
 
   Future<void> _signUp() async {
     final email = _emailController.text.trim();
@@ -88,7 +89,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       String message = e.message;
       if (e.code == 'user_already_exists' ||
           message.toLowerCase().contains('user already exists')) {
-        message = 'Este correo ya está registrado. Inicia sesión o recupera tu contraseña.';
+        message =
+            'Este correo ya está registrado. Inicia sesión o recupera tu contraseña.';
       } else if (message.contains('El número de teléfono ya está registrado')) {
         message =
             'Este número ya está registrado en una cuenta de la app. Inicia sesión o recupera tu cuenta.';

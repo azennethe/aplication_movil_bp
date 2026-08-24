@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../services/cart_service.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
-const _kBg = Color(0xFFF8FAFC);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
+const _kBg = AppColors.background;
 
 class QuoteRequestSheet extends StatefulWidget {
   final double total;

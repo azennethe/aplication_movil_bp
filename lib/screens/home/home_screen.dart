@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/theme/app_colors.dart';
 import '../auth/login_screen.dart';
 import '../../services/notification_service.dart';
+import '../tickets/tickets_list_screen.dart';
 import 'tabs/marketplace_tab.dart';
 import 'tabs/categories_tab.dart';
 import 'tabs/cart_tab.dart';
 import 'tabs/profile_tab.dart';
-
-const _kPrimary = Color(0xFF0D9488);
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -42,6 +42,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       CategoriesTab(key: _categoriesTabKey),
       CartTab(key: _cartTabKey),
+      const TicketsListScreen(),
       ProfileTab(onSignOut: _signOut),
     ]);
     _subscribeToNotifications();
@@ -112,73 +113,93 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.background,
       resizeToAvoidBottomInset: false,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: List.generate(
-          _screens.length,
-          (index) => TickerMode(
-            enabled: _currentIndex == index,
-            child: _screens[index],
-          ),
-        ),
-      ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
-              blurRadius: 8,
-              offset: const Offset(0, -2),
+      body: Stack(
+        children: [
+          IndexedStack(
+            index: _currentIndex,
+            children: List.generate(
+              _screens.length,
+              (index) => TickerMode(
+                enabled: _currentIndex == index,
+                child: _screens[index],
+              ),
             ),
-          ],
-        ),
-        child: Theme(
-          data: Theme.of(context).copyWith(
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            hoverColor: Colors.transparent,
-            focusColor: Colors.transparent,
           ),
-          child: BottomNavigationBar(
-            currentIndex: _currentIndex,
-            onTap: (i) {
-              setState(() => _currentIndex = i);
-              _reloadSelectedTab(i);
-            },
-            type: BottomNavigationBarType.fixed,
-            selectedItemColor: _kPrimary,
-            unselectedItemColor: Colors.grey.shade500,
-            selectedFontSize: 11,
-            unselectedFontSize: 10,
-            backgroundColor: Colors.white,
-            elevation: 0,
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home_outlined),
-                activeIcon: Icon(Icons.home),
-                label: 'Inicio',
+          if (_initializing)
+            const Positioned.fill(
+              child: ColoredBox(
+                color: AppColors.background,
+                child: Center(
+                  child: CircularProgressIndicator(color: AppColors.accent),
+                ),
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.grid_view_outlined),
-                activeIcon: Icon(Icons.grid_view),
-                label: 'Categorías',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.shopping_cart_outlined),
-                activeIcon: Icon(Icons.shopping_cart),
-                label: 'Carrito',
-              ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.person_outline),
-                activeIcon: Icon(Icons.person),
-                label: 'Perfil',
-              ),
-            ],
-          ),
-        ),
+            ),
+        ],
       ),
+      bottomNavigationBar: _initializing
+          ? null
+          : Container(
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.06),
+                    blurRadius: 8,
+                    offset: const Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: Theme(
+                data: Theme.of(context).copyWith(
+                  splashColor: Colors.transparent,
+                  highlightColor: Colors.transparent,
+                  hoverColor: Colors.transparent,
+                  focusColor: Colors.transparent,
+                ),
+                child: BottomNavigationBar(
+                  currentIndex: _currentIndex,
+                  onTap: (i) {
+                    setState(() => _currentIndex = i);
+                    _reloadSelectedTab(i);
+                  },
+                  type: BottomNavigationBarType.fixed,
+                  selectedItemColor: AppColors.primary,
+                  unselectedItemColor: AppColors.textDisabled,
+                  selectedFontSize: 11,
+                  unselectedFontSize: 10,
+                  backgroundColor: AppColors.surface,
+                  elevation: 0,
+                  items: const [
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.home_outlined),
+                      activeIcon: Icon(Icons.home),
+                      label: 'Inicio',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.grid_view_outlined),
+                      activeIcon: Icon(Icons.grid_view),
+                      label: 'Categorías',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.shopping_cart_outlined),
+                      activeIcon: Icon(Icons.shopping_cart),
+                      label: 'Carrito',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.support_agent_outlined),
+                      activeIcon: Icon(Icons.support_agent),
+                      label: 'Soporte',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.person_outline),
+                      activeIcon: Icon(Icons.person),
+                      label: 'Perfil',
+                    ),
+                  ],
+                ),
+              ),
+            ),
     );
   }
 }

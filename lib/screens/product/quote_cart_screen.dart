@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/product.dart';
 import '../../models/quote_item.dart';
 import '../../services/quote_service.dart';
 import 'product_detail_screen.dart';
 import '../../utils/ui_helpers.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
-const _kGreen = Color(0xFF16A34A);
-const _kRed = Color(0xFFEF4444);
-const _kBg = Color(0xFFF8FAFC);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
+const _kGreen = AppColors.success;
+const _kRed = AppColors.danger;
+const _kBg = AppColors.background;
 
 class QuoteCartScreen extends StatefulWidget {
   const QuoteCartScreen({super.key});
@@ -477,7 +478,7 @@ class _QuoteCartScreenState extends State<QuoteCartScreen> {
           child: ElevatedButton(
             onPressed: _showFormBottomSheet,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF3483FA),
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),

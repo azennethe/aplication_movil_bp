@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../core/theme/app_colors.dart';
 import 'profile_helpers.dart';
 import 'quotes_screen.dart';
 import 'quote_detail_screen.dart';
@@ -366,7 +367,7 @@ class _NotificationsListScreenState extends State<NotificationsListScreen> {
     if (t.contains('ticket') || b.contains('tck-') || t.contains('soporte')) {
       return (
         icon: Icons.build_circle_rounded,
-        color: const Color(0xFF0D9488),
+        color: AppColors.primary,
         bg: const Color(0xFFE6F7F6),
       );
     } else if (t.contains('cotiza') ||
@@ -374,7 +375,7 @@ class _NotificationsListScreenState extends State<NotificationsListScreen> {
         b.contains('rq-')) {
       return (
         icon: Icons.request_quote_rounded,
-        color: const Color(0xFF1E3A5F),
+        color: AppColors.textPrimary,
         bg: const Color(0xFFE8EEF7),
       );
     } else if (t.contains('pedido') ||
@@ -400,7 +401,7 @@ class _NotificationsListScreenState extends State<NotificationsListScreen> {
     } else if (t.contains('pregunta') || b.contains('pregunta')) {
       return (
         icon: Icons.question_answer_rounded,
-        color: const Color(0xFF0D9488),
+        color: AppColors.primary,
         bg: const Color(0xFFE0F2F1),
       );
     } else {
@@ -1132,7 +1133,7 @@ class _NotificationsListScreenState extends State<NotificationsListScreen> {
                       width: 8,
                       height: 8,
                       decoration: const BoxDecoration(
-                        color: Color(0xFF0D9488),
+                        color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
                     ),

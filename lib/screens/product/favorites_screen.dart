@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import '../../services/favorite_service.dart';
 import '../../services/cart_service.dart';
 import '../../models/product.dart';
@@ -13,9 +14,9 @@ class FavoritesScreen extends StatefulWidget {
 }
 
 class _FavoritesScreenState extends State<FavoritesScreen> {
-  static const _kPrimary = Color(0xFF0D9488);
-  static const _kNavy = Color(0xFF1E3A5F);
-  static const _kGreyBg = Color(0xFFF8FAFC);
+  static const _kPrimary = AppColors.primary;
+  static const _kNavy = AppColors.textPrimary;
+  static const _kGreyBg = AppColors.background;
 
   List<Product> _favorites = [];
   bool _loading = true;
@@ -125,18 +126,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             fontSize: 18,
           ),
         ),
-        backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.white),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFF0D9488), Color(0xFF0F766E)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-            ),
-          ),
-        ),
+        backgroundColor: AppColors.primary,
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator(color: _kPrimary))

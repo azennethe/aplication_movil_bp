@@ -15,8 +15,8 @@ const String _kChannelName = 'Notificaciones Go Medical';
 const String _kChannelDesc =
     'Alertas en tiempo real de soporte, cotizaciones y pedidos';
 
-/// Primary teal color (0xFF0D9488) encoded as int for Android notification LED / accent.
-const int _kNotificationColor = 0xFF0D9488;
+/// Azul corporativo codificado como int para el acento de notificaciones Android.
+const int _kNotificationColor = 0xFF0A5E9B;
 
 // ──────────────────────────────────────────────
 // SERVICE
@@ -268,7 +268,7 @@ class NotificationService {
   /// floating heads-up card even when the app is in the foreground.
   Future<void> showHeadsUp(String title, String body, {String? payload}) async {
     // ignore: use_named_constants
-    final tealColor = const Color(0xFF0D9488);
+    final tealColor = const Color(0xFF0A5E9B);
     final AndroidNotificationDetails androidDetails =
         AndroidNotificationDetails(
           _kChannelId,

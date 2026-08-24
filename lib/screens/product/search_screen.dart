@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/theme/app_colors.dart';
 import '../../models/product.dart';
 import '../../services/product_service.dart';
 import '../../services/search_service.dart';
@@ -10,11 +11,11 @@ import '../home/widgets/product_card.dart';
 import 'product_detail_screen.dart';
 import '../../utils/ui_helpers.dart';
 
-const _kPrimary = Color(0xFF0D9488); // Teal principal
-const _kNavy = Color(0xFF1E3A5F); // Azul navy
-const _kGreen = Color(0xFF16A34A); // Verde envío
-const _kRed = Color(0xFFEF4444); // Rojo descuento
-const _kBg = Color(0xFFF8FAFC); // Gris claro fondo
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
+const _kGreen = AppColors.success;
+const _kRed = AppColors.danger;
+const _kBg = AppColors.background;
 
 class SearchScreen extends StatefulWidget {
   final String? initialQuery;

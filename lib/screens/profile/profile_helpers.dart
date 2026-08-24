@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
-const kPrimary = Color(0xFF0D9488);
-const kNavy = Color(0xFF1E3A5F);
-const kGreen = Color(0xFF16A34A);
-const kRed = Color(0xFFEF4444);
+import '../../core/theme/app_colors.dart';
+
+const kPrimary = AppColors.primary;
+const kNavy = AppColors.textPrimary;
+const kGreen = AppColors.success;
+const kRed = AppColors.danger;
 const kOrange = Color(0xFFF59E0B);
 
 String formatCurrency(double v) {

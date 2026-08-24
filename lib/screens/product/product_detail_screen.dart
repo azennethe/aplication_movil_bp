@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../core/theme/app_colors.dart';
 import '../home/widgets/staggered_fade_slide.dart';
 import '../home/home_screen.dart';
 import '../../models/product.dart';
@@ -24,13 +25,13 @@ import 'all_reviews_screen.dart';
 import 'write_review_screen.dart';
 import 'quote_cart_screen.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kNavy = Color(0xFF1E3A5F);
+const _kPrimary = AppColors.primary;
+const _kNavy = AppColors.textPrimary;
 const _kAmber = Color(0xFFF59E0B);
-const _kGreen = Color(0xFF16A34A);
-const _kRed = Color(0xFFEF4444);
-const _kBlue = Color(0xFF0D9488);
-const _kLightBlue = Color(0xFFE0F2F1);
+const _kGreen = AppColors.success;
+const _kRed = AppColors.danger;
+const _kBlue = AppColors.primary;
+const _kLightBlue = AppColors.primaryLight;
 
 class ProductDetailScreen extends StatefulWidget {
   final String productId;
@@ -190,7 +191,6 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       }
     }
   }
-
 
   Future<bool> _addToCart() async {
     if (_product == null) return false;
@@ -675,7 +675,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   widget.searchQuery ?? 'Buscar equipo médico',
                   style: TextStyle(
                     color: widget.searchQuery != null
-                        ? const Color(0xFF1E3A5F)
+                        ? AppColors.textPrimary
                         : Colors.grey.shade500,
                     fontSize: 14,
                     fontWeight: widget.searchQuery != null
@@ -898,9 +898,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ],
                         ),
                         child: Icon(
-                          _isFavorite
-                              ? Icons.favorite
-                              : Icons.favorite_border,
+                          _isFavorite ? Icons.favorite : Icons.favorite_border,
                           color: _isFavorite ? _kRed : Colors.grey.shade500,
                           size: 24,
                         ),
@@ -984,7 +982,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             'Método de pago',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF3483FA),
+                              color: AppColors.primary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
@@ -1200,7 +1198,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ),
                           )
                         : ElevatedButton.icon(
-                            onPressed: (canRequest &&
+                            onPressed:
+                                (canRequest &&
                                     !_loadingAddToCart &&
                                     !_loadingAddToQuote)
                                 ? _addToCart
@@ -1242,7 +1241,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   ),
                   const SizedBox(height: 10),
 
-                  // 2. Cotizar / Ver cotización (Azul #3483FA)
+                  // 2. Cotizar / Ver cotización (azul corporativo)
                   SizedBox(
                     width: double.infinity,
                     height: 52,
@@ -1269,7 +1268,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                               ),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF3483FA),
+                              backgroundColor: const Color(0xFF0A5E9B),
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -1277,8 +1276,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ),
                           )
                         : ElevatedButton.icon(
-                            onPressed: (!_loadingAddToQuote &&
-                                    !_loadingAddToCart)
+                            onPressed:
+                                (!_loadingAddToQuote && !_loadingAddToCart)
                                 ? () => _requestQuote(p)
                                 : null,
                             icon: _loadingAddToQuote
@@ -1306,7 +1305,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                     ),
                                   ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF3483FA),
+                              backgroundColor: const Color(0xFF0A5E9B),
                               elevation: 0,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -2274,9 +2273,9 @@ class _ProductDetailsSheetContentState extends State<ProductDetailsSheetContent>
           // Pestañas
           TabBar(
             controller: _tabController,
-            labelColor: const Color(0xFF0D9488), // _kPrimary
+            labelColor: AppColors.primary,
             unselectedLabelColor: Colors.grey,
-            indicatorColor: const Color(0xFF0D9488), // _kPrimary
+            indicatorColor: AppColors.primary,
             indicatorWeight: 2.5,
             dividerColor: Colors.transparent,
             labelStyle: const TextStyle(
@@ -2368,7 +2367,7 @@ class _ProductDetailsSheetContentState extends State<ProductDetailsSheetContent>
                                                       'Método de pago'
                                                   ? const TextStyle(
                                                       fontSize: 12,
-                                                      color: Color(0xFF3483FA),
+                                                      color: AppColors.primary,
                                                       fontWeight:
                                                           FontWeight.w600,
                                                     )

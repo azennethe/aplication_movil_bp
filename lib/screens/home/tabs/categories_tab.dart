@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../models/catalog_category.dart';
 import '../../../services/catalog_service.dart';
 import '../../../utils/ui_helpers.dart';
@@ -8,8 +9,8 @@ import '../../../widgets/standard_section_header.dart';
 import '../../product/category_products_screen.dart';
 import '../home_screen.dart';
 
-const _kPrimary = Color(0xFF0D9488);
-const _kBackground = Color(0xFFF8FAFC);
+const _kPrimary = AppColors.primary;
+const _kBackground = AppColors.background;
 
 class CategoriesTab extends StatefulWidget {
   const CategoriesTab({super.key});

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../profile/orders_screen.dart';
 import '../../profile/quotes_screen.dart';
 import '../../profile/edit_profile_screen.dart';
@@ -11,7 +12,7 @@ import '../../product/recently_viewed_screen.dart';
 import '../../quotes/questions_screen.dart';
 import '../../quotes/reviews_screen.dart';
 
-const _kPrimary = Color(0xFF0D9488);
+const _kPrimary = AppColors.primary;
 
 class ProfileTab extends StatefulWidget {
   final VoidCallback onSignOut;
@@ -360,7 +361,7 @@ class _ProfileTabState extends State<ProfileTab> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1E3A5F),
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
